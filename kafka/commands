@@ -1,0 +1,10 @@
+bin/kafka-storage.sh random-uuid
+bin/kafka-storage.sh format \
+  --standalone \
+  -t YOUR_NEW_UUID \
+  -c config/server.properties
+bin/kafka-server-start.sh config/server.properties
+bin/kafka-topics.sh --bootstrap-server localhost:9092 -create --topic javaKafka --partitions 3 -replication-factor 1
+bin/kafka-topics.sh --bootstrap-server localhost:9092 --describe --topic javaKafka1
+bin/kafka-console-producer.sh --bootstrap-server localhost:9092 --topic javaKafka
+bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic javaKafka
